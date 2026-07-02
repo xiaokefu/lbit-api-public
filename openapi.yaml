@@ -1,0 +1,235 @@
+openapi: 3.1.0
+info:
+  title: Language Analysis Tool API
+  version: 0.9.0
+  description: Public API surface for fine-grained language knowledge analysis.
+servers:
+  - url: https://lbit.bczabcd.cn
+security:
+  - BearerAuth: []
+paths:
+  /api/v1/analyze:
+    post:
+      summary: Analyze text and return L-bit results.
+      operationId: analyzeText
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AnalyzeRequest"
+      responses:
+        "200":
+          description: Analysis result.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AnalyzeResponse"
+        "401":
+          description: Missing or invalid API key.
+        "400":
+          description: Invalid request.
+  /api/v1/prerequisite-lbits/jobs:
+    post:
+      summary: Start a prerequisite L-bit generation job.
+      description: Public callers must provide their own LLM config. The service owner's LLM key is not used for public API calls.
+      operationId: createPrerequisiteJob
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PrerequisiteJobRequest"
+      responses:
+        "200":
+          description: Job created.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PrerequisiteJob"
+  /api/v1/prerequisite-lbits/jobs/{jobId}:
+    get:
+      summary: Read prerequisite L-bit generation job status.
+      operationId: getPrerequisiteJob
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: jobId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Job status.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PrerequisiteJob"
+        "404":
+          description: Job not found or expired.
+  /api/v1/explain:
+    post:
+      summary: Return a plain-language explanation for an analysis.
+      description: If caller-owned LLM config is omitted, this endpoint returns deterministic fallback text and does not call an LLM.
+      operationId: explainText
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ExplainRequest"
+      responses:
+        "200":
+          description: Plain-language explanation.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Explanation"
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+  schemas:
+    AnalyzeRequest:
+      type: object
+      required: [text]
+      properties:
+        text:
+          type: string
+        language:
+          type: string
+          enum: [en, ja, es, auto]
+          default: en
+        return_lbits:
+          type: boolean
+          default: true
+        return_parse:
+          type: boolean
+          default: true
+        count_mode:
+          type: string
+          enum: [direct, cumulative, direct_and_cumulative]
+          default: direct_and_cumulative
+    CallerLlmConfig:
+      type: object
+      required: [api_key, model]
+      properties:
+        api_key:
+          type: string
+          description: Caller-owned model API key. Do not expose this in browser-side code.
+        model:
+          type: string
+        base_url:
+          type: string
+          default: https://ark.cn-beijing.volces.com/api/v3
+        provider:
+          type: string
+          enum: [openai_compatible, ark, volcengine]
+          default: openai_compatible
+        timeout_ms:
+          type: integer
+          minimum: 5000
+          maximum: 60000
+    PrerequisiteJobRequest:
+      allOf:
+        - $ref: "#/components/schemas/AnalyzeRequest"
+        - type: object
+          required: [llm]
+          properties:
+            llm:
+              $ref: "#/components/schemas/CallerLlmConfig"
+    ExplainRequest:
+      allOf:
+        - $ref: "#/components/schemas/AnalyzeRequest"
+        - type: object
+          properties:
+            llm:
+              $ref: "#/components/schemas/CallerLlmConfig"
+    LbitTypeCounts:
+      type: object
+      required: [w, ph, s]
+      properties:
+        w:
+          type: integer
+        ph:
+          type: integer
+        s:
+          type: integer
+    LbitCountByType:
+      type: object
+      required: [direct, prerequisite, cumulative]
+      properties:
+        direct:
+          $ref: "#/components/schemas/LbitTypeCounts"
+        prerequisite:
+          $ref: "#/components/schemas/LbitTypeCounts"
+        cumulative:
+          $ref: "#/components/schemas/LbitTypeCounts"
+    AnalyzeResponse:
+      type: object
+      required: [text, language, analysis_status, lbit_count_by_type]
+      properties:
+        text:
+          type: string
+        language:
+          type: string
+        analysis_status:
+          type: string
+        cache_status:
+          type: string
+          enum: [hit, miss]
+        history_id:
+          type: string
+        lbit_count_by_type:
+          $ref: "#/components/schemas/LbitCountByType"
+        human_lbit_summary:
+          type: object
+        lbits:
+          type: array
+          items:
+            type: object
+        parse:
+          type: object
+    PrerequisiteJob:
+      type: object
+      required: [job_id, status, progress]
+      properties:
+        job_id:
+          type: string
+        status:
+          type: string
+        progress:
+          type: integer
+        stage_label_zh:
+          type: string
+        prerequisite_summary:
+          type:
+            - object
+            - "null"
+    Explanation:
+      type: object
+      properties:
+        source:
+          type: string
+        headline:
+          type: string
+        direct_knowledge:
+          type: array
+          items:
+            type: string
+        prerequisites:
+          type: array
+          items:
+            type: string
+        difficulty_notes:
+          type: array
+          items:
+            type: string
