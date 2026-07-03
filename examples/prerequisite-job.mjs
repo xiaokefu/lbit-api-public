@@ -1,7 +1,7 @@
-import { LanguageAnalysisClient } from "../dist/index.js";
+import { SentenceKnowledgeClient } from "../dist/index.js";
 
-const client = new LanguageAnalysisClient({
-  apiKey: process.env.LANGUAGE_ANALYSIS_API_KEY || process.env.LBIT_API_KEY
+const client = new SentenceKnowledgeClient({
+  apiKey: process.env.SENTENCE_KNOWLEDGE_API_KEY || process.env.LANGUAGE_ANALYSIS_API_KEY || process.env.LBIT_API_KEY
 });
 
 const job = await client.createPrerequisiteJob({

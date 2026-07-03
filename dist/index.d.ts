@@ -65,21 +65,21 @@ export interface Explanation {
     difficulty_notes: string[];
     note?: string;
 }
-export interface LanguageAnalysisClientOptions {
+export interface SentenceKnowledgeClientOptions {
     apiKey: string;
     baseUrl?: string;
     fetchImpl?: typeof fetch;
 }
-export declare class LanguageAnalysisApiError extends Error {
+export declare class SentenceKnowledgeApiError extends Error {
     readonly status: number;
     readonly body: unknown;
     constructor(status: number, body: unknown);
 }
-export declare class LanguageAnalysisClient {
+export declare class SentenceKnowledgeClient {
     private readonly apiKey;
     private readonly baseUrl;
     private readonly fetchImpl;
-    constructor(options: LanguageAnalysisClientOptions);
+    constructor(options: SentenceKnowledgeClientOptions);
     analyze(input: AnalyzeRequest): Promise<AnalyzeResponse>;
     explain(input: ExplainRequest): Promise<Explanation>;
     createPrerequisiteJob(input: PrerequisiteJobRequest): Promise<PrerequisiteJob>;
@@ -90,6 +90,9 @@ export declare class LanguageAnalysisClient {
     }): Promise<PrerequisiteJob>;
     private request;
 }
-export declare const LbitClient: typeof LanguageAnalysisClient;
-export declare const LbitApiError: typeof LanguageAnalysisApiError;
-export type LbitClientOptions = LanguageAnalysisClientOptions;
+export declare const LanguageAnalysisClient: typeof SentenceKnowledgeClient;
+export declare const LanguageAnalysisApiError: typeof SentenceKnowledgeApiError;
+export declare const LbitClient: typeof SentenceKnowledgeClient;
+export declare const LbitApiError: typeof SentenceKnowledgeApiError;
+export type LanguageAnalysisClientOptions = SentenceKnowledgeClientOptions;
+export type LbitClientOptions = SentenceKnowledgeClientOptions;

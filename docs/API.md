@@ -1,4 +1,4 @@
-# Language Analysis Tool API Reference
+# Sentence Knowledge Parser API Reference
 
 Base URL:
 
@@ -12,7 +12,7 @@ All `/api/v1/*` endpoints require an API key.
 API keys are issued to invited users only. This API is not a public self-service account system.
 
 ```http
-Authorization: Bearer YOUR_LANGUAGE_ANALYSIS_API_KEY
+Authorization: Bearer YOUR_SENTENCE_KNOWLEDGE_API_KEY
 ```
 
 ## Analyze Text
@@ -62,6 +62,16 @@ Important response fields:
 
 - `miss`: generated now
 - `hit`: loaded from this account's saved history
+
+The `w`, `ph`, and `s` counts are separate scales:
+
+| Count type | Meaning |
+| --- | --- |
+| `w_L-bit` | word-level language knowledge |
+| `ph_L-bit` | phrase-level language knowledge |
+| `s_L-bit` | sentence-level language knowledge |
+
+Do not add these three types into one weighted score unless your application defines its own weighting policy.
 
 ## Generate Prerequisite L-bits
 

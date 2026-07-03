@@ -1,12 +1,12 @@
-import { LanguageAnalysisClient } from "../dist/index.js";
+import { SentenceKnowledgeClient } from "../dist/index.js";
 
-const apiKey = process.env.LANGUAGE_ANALYSIS_API_KEY || process.env.LBIT_API_KEY;
+const apiKey = process.env.SENTENCE_KNOWLEDGE_API_KEY || process.env.LANGUAGE_ANALYSIS_API_KEY || process.env.LBIT_API_KEY;
 if (!apiKey) {
-  console.error("Set LANGUAGE_ANALYSIS_API_KEY first.");
+  console.error("Set SENTENCE_KNOWLEDGE_API_KEY first.");
   process.exit(1);
 }
 
-const client = new LanguageAnalysisClient({ apiKey });
+const client = new SentenceKnowledgeClient({ apiKey });
 
 const result = await client.analyze({
   text: "How good the goal is!",

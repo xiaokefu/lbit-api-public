@@ -1,14 +1,14 @@
-export class LanguageAnalysisApiError extends Error {
+export class SentenceKnowledgeApiError extends Error {
     status;
     body;
     constructor(status, body) {
-        super(`Language Analysis API request failed with status ${status}`);
-        this.name = "LanguageAnalysisApiError";
+        super(`Sentence Knowledge Parser API request failed with status ${status}`);
+        this.name = "SentenceKnowledgeApiError";
         this.status = status;
         this.body = body;
     }
 }
-export class LanguageAnalysisClient {
+export class SentenceKnowledgeClient {
     apiKey;
     baseUrl;
     fetchImpl;
@@ -66,9 +66,11 @@ export class LanguageAnalysisClient {
         const text = await response.text();
         const body = text ? JSON.parse(text) : null;
         if (!response.ok)
-            throw new LanguageAnalysisApiError(response.status, body);
+            throw new SentenceKnowledgeApiError(response.status, body);
         return body;
     }
 }
-export const LbitClient = LanguageAnalysisClient;
-export const LbitApiError = LanguageAnalysisApiError;
+export const LanguageAnalysisClient = SentenceKnowledgeClient;
+export const LanguageAnalysisApiError = SentenceKnowledgeApiError;
+export const LbitClient = SentenceKnowledgeClient;
+export const LbitApiError = SentenceKnowledgeApiError;

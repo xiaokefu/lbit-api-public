@@ -75,30 +75,30 @@ export interface Explanation {
   note?: string;
 }
 
-export interface LanguageAnalysisClientOptions {
+export interface SentenceKnowledgeClientOptions {
   apiKey: string;
   baseUrl?: string;
   fetchImpl?: typeof fetch;
 }
 
-export class LanguageAnalysisApiError extends Error {
+export class SentenceKnowledgeApiError extends Error {
   readonly status: number;
   readonly body: unknown;
 
   constructor(status: number, body: unknown) {
-    super(`Language Analysis API request failed with status ${status}`);
-    this.name = "LanguageAnalysisApiError";
+    super(`Sentence Knowledge Parser API request failed with status ${status}`);
+    this.name = "SentenceKnowledgeApiError";
     this.status = status;
     this.body = body;
   }
 }
 
-export class LanguageAnalysisClient {
+export class SentenceKnowledgeClient {
   private readonly apiKey: string;
   private readonly baseUrl: string;
   private readonly fetchImpl: typeof fetch;
 
-  constructor(options: LanguageAnalysisClientOptions) {
+  constructor(options: SentenceKnowledgeClientOptions) {
     this.apiKey = options.apiKey;
     this.baseUrl = options.baseUrl?.replace(/\/$/u, "") ?? "https://lbit.bczabcd.cn";
     this.fetchImpl = options.fetchImpl ?? fetch;
@@ -156,11 +156,14 @@ export class LanguageAnalysisClient {
     });
     const text = await response.text();
     const body = text ? JSON.parse(text) as unknown : null;
-    if (!response.ok) throw new LanguageAnalysisApiError(response.status, body);
+    if (!response.ok) throw new SentenceKnowledgeApiError(response.status, body);
     return body as T;
   }
 }
 
-export const LbitClient = LanguageAnalysisClient;
-export const LbitApiError = LanguageAnalysisApiError;
-export type LbitClientOptions = LanguageAnalysisClientOptions;
+export const LanguageAnalysisClient = SentenceKnowledgeClient;
+export const LanguageAnalysisApiError = SentenceKnowledgeApiError;
+export const LbitClient = SentenceKnowledgeClient;
+export const LbitApiError = SentenceKnowledgeApiError;
+export type LanguageAnalysisClientOptions = SentenceKnowledgeClientOptions;
+export type LbitClientOptions = SentenceKnowledgeClientOptions;

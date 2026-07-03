@@ -1,0 +1,56 @@
+<svg width="1120" height="620" viewBox="0 0 1120 620" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">Sentence Knowledge Parser API demo</title>
+  <desc id="desc">A demo showing one sentence mapped into word-level, phrase-level, and sentence-level L-bit counts and human-readable knowledge cards.</desc>
+  <rect width="1120" height="620" rx="28" fill="#0f172a"/>
+  <rect x="32" y="32" width="1056" height="556" rx="24" fill="#f8fafc"/>
+
+  <text x="72" y="86" fill="#0f172a" font-family="Inter, Arial, sans-serif" font-size="34" font-weight="800">Sentence Knowledge Parser</text>
+  <text x="72" y="120" fill="#475569" font-family="Inter, Arial, sans-serif" font-size="18">Turn one sentence into teachable language knowledge units.</text>
+
+  <rect x="72" y="154" width="976" height="82" rx="16" fill="#e0f2fe" stroke="#38bdf8"/>
+  <text x="102" y="188" fill="#075985" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700">INPUT SENTENCE</text>
+  <text x="102" y="216" fill="#0f172a" font-family="Inter, Arial, sans-serif" font-size="26" font-weight="700">How good the goal is!</text>
+
+  <g>
+    <rect x="72" y="270" width="306" height="112" rx="18" fill="#ecfeff" stroke="#06b6d4"/>
+    <text x="102" y="304" fill="#155e75" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="800">DIRECT</text>
+    <text x="102" y="344" fill="#0f172a" font-family="Inter, Arial, sans-serif" font-size="23" font-weight="800">20 w_L-bit</text>
+    <text x="232" y="344" fill="#0f172a" font-family="Inter, Arial, sans-serif" font-size="23" font-weight="800">8 ph_L-bit</text>
+    <text x="102" y="372" fill="#0f172a" font-family="Inter, Arial, sans-serif" font-size="23" font-weight="800">3 s_L-bit</text>
+  </g>
+  <g>
+    <rect x="407" y="270" width="306" height="112" rx="18" fill="#fff7ed" stroke="#fb923c"/>
+    <text x="437" y="304" fill="#9a3412" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="800">OPTIONAL PREREQUISITE</text>
+    <text x="437" y="344" fill="#0f172a" font-family="Inter, Arial, sans-serif" font-size="23" font-weight="800">18 w_L-bit</text>
+    <text x="579" y="344" fill="#0f172a" font-family="Inter, Arial, sans-serif" font-size="23" font-weight="800">10 ph_L-bit</text>
+    <text x="437" y="372" fill="#0f172a" font-family="Inter, Arial, sans-serif" font-size="23" font-weight="800">5 s_L-bit</text>
+  </g>
+  <g>
+    <rect x="742" y="270" width="306" height="112" rx="18" fill="#f0fdf4" stroke="#22c55e"/>
+    <text x="772" y="304" fill="#166534" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="800">CUMULATIVE BY TYPE</text>
+    <text x="772" y="344" fill="#0f172a" font-family="Inter, Arial, sans-serif" font-size="23" font-weight="800">38 w_L-bit</text>
+    <text x="915" y="344" fill="#0f172a" font-family="Inter, Arial, sans-serif" font-size="23" font-weight="800">18 ph_L-bit</text>
+    <text x="772" y="372" fill="#0f172a" font-family="Inter, Arial, sans-serif" font-size="23" font-weight="800">8 s_L-bit</text>
+  </g>
+
+  <text x="72" y="430" fill="#0f172a" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="800">Human-readable knowledge cards</text>
+
+  <g>
+    <rect x="72" y="456" width="304" height="82" rx="16" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="96" y="486" fill="#0369a1" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="800">w_L-bit</text>
+    <text x="96" y="512" fill="#0f172a" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="800">How</text>
+    <text x="152" y="512" fill="#475569" font-family="Inter, Arial, sans-serif" font-size="16">marks degree in an exclamation</text>
+  </g>
+  <g>
+    <rect x="408" y="456" width="304" height="82" rx="16" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="432" y="486" fill="#0369a1" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="800">ph_L-bit</text>
+    <text x="432" y="512" fill="#0f172a" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="800">the goal</text>
+    <text x="518" y="512" fill="#475569" font-family="Inter, Arial, sans-serif" font-size="16">noun phrase as subject</text>
+  </g>
+  <g>
+    <rect x="744" y="456" width="304" height="82" rx="16" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="768" y="486" fill="#0369a1" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="800">s_L-bit</text>
+    <text x="768" y="512" fill="#0f172a" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="800">How good...</text>
+    <text x="894" y="512" fill="#475569" font-family="Inter, Arial, sans-serif" font-size="16">exclamative pattern</text>
+  </g>
+</svg>
